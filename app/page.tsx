@@ -1,103 +1,193 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import dynamic from "next/dynamic";
+import { FaTools, FaShieldAlt, FaRocket, FaUsers } from "react-icons/fa";
+import Button from "@/components/Button"; // Assuming Button is in ui folder
+import Card from "@/components/Card"; // Assuming Card is in ui folder
+// import CircularGallery from "@/components/ui/CircularGallery/CircularGallery";
 
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+// Lazy load the VideoGallery for better performance
+const LazyVideoGallery = dynamic(() => import("@/components/VideoGallery"), {
+  suspense: true,
+  loading: () => (
+    <div className="container mx-auto py-10 text-center">
+      <p className="text-lg text-neutral-500">Loading Videos...</p>
     </div>
+  ),
+});
+
+export const metadata: Metadata = {
+  title: "Home",
+  description:
+    "Welcome to RG Events. We deliver high performance, beautiful UI, and a smooth experience.",
+  openGraph: {
+    title: "Welcome to RG Events",
+    description:
+      "We deliver high performance, beautiful UI, and a smooth experience.",
+    url: "https://www.rgevents.com",
+    images: [
+      {
+        url: "/og-image.jpg", // Make sure this image exists in your /public folder
+        width: 1200,
+        height: 630,
+        alt: "RG Events Homepage",
+      },
+    ],
+    siteName: "RG Events",
+  },
+};
+
+// Data for the services/features section
+const services = [
+  {
+    icon: FaTools,
+    title: "Custom Solutions",
+    description: "Tailored services to meet your unique business needs.",
+  },
+  {
+    icon: FaShieldAlt,
+    title: "Secure & Reliable",
+    description: "Top-tier security with dependable performance.",
+  },
+  {
+    icon: FaRocket,
+    title: "Fast Deployment",
+    description: "Get started quickly with our streamlined process.",
+  },
+  {
+    icon: FaUsers,
+    title: "24/7 Support",
+    description: "Dedicated team ready to assist you anytime.",
+  },
+];
+
+// Data for the testimonials section
+const testimonials = [
+  {
+    quote:
+      "RG Events transformed our vision into a stunning reality. Their attention to detail and creative approach were exceptional!",
+    author: "Jane Doe",
+    title: "CEO, Event Solutions Co.",
+  },
+  {
+    quote:
+      "The UI/UX design provided by RG Events significantly boosted our user engagement. Truly professional and impactful work.",
+    author: "John Smith",
+    title: "Marketing Director, Global Tech",
+  },
+  {
+    quote:
+      "Outstanding production quality and seamless execution. We couldn't be happier with the results from RG Events.",
+    author: "Emily White",
+    title: "Project Lead, Creative Studio",
+  },
+];
+
+const HomePage = () => {
+  return (
+    <main className="mt-16">
+      {/* Hero Section */}
+      <section className="relative h-screen overflow-hidden">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute top-0 left-0 z-[-1] h-full w-full object-cover"
+        >
+          <source src="/videointro.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <div className="container mx-auto flex h-full items-center justify-center px-4">
+          <div className="flex h-full flex-col items-center justify-center space-y-6 text-center text-white">
+            <h1 className="font-mono text-5xl font-bold text-white [text-shadow:0_0_10px_rgba(0,0,0,0.7)] md:text-6xl">
+              Welcome to RG Events
+            </h1>
+            <p className="text-xl text-white [text-shadow:0_0_6px_rgba(0,0,0,0.5)]">
+              We deliver high performance, beautiful UI, and a smooth experience
+            </p>
+            <Link href="/contact">
+              <Button
+                variant="primary"
+                size="lg"
+                className="bg-teal-500 text-white text-lg px-8 py-6 rounded-lg hover:bg-teal-600 hover:scale-105 transition-transform"
+              >
+                Get Started
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Circular Gallery Section */}
+      <section className="relative flex h-[600px] items-center justify-center bg-neutral-900 py-12">
+        {/* <CircularGallery bend={3} textColor="#ffffff" borderRadius={0.05} /> */}
+        <div className="text-center text-white">
+          <h2 className="text-2xl font-bold">Circular Gallery Placeholder</h2>
+          <p>This component will be rendered here.</p>
+        </div>
+      </section>
+
+      {/* Features Grid Section */}
+      <section className="container mx-auto px-4 py-16">
+        <h2 className="mb-12 text-center font-mono text-3xl font-bold text-neutral-900 md:text-4xl">
+          What We Offer
+        </h2>
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {services.map((service, index) => (
+            <Card
+              key={index}
+              className="flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+            >
+              <service.icon
+                className="mb-4 h-12 w-12 text-accent"
+                aria-hidden="true"
+              />
+              <h3 className="mb-2 font-mono text-xl font-bold text-neutral-800">
+                {service.title}
+              </h3>
+              <p className="text-neutral-600">{service.description}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="bg-neutral-100 py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="mb-12 text-center font-mono text-3xl font-bold text-neutral-900 md:text-4xl">
+            What Our Clients Say
+          </h2>
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {testimonials.map((testimonial, index) => (
+              <Card
+                key={index}
+                className="flex h-full flex-col justify-between bg-white"
+              >
+                <blockquote className="mb-4 text-lg italic text-neutral-700">
+                  &quot;{testimonial.quote}&quot;
+                </blockquote>
+                <div>
+                  <p className="font-semibold text-neutral-800">
+                    {testimonial.author}
+                  </p>
+                  <p className="text-sm text-neutral-500">
+                    {testimonial.title}
+                  </p>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Video Gallery Section */}
+      <Suspense>
+        <LazyVideoGallery />
+      </Suspense>
+    </main>
   );
-}
+};
+
+export default HomePage;
