@@ -33,9 +33,11 @@ describe("Button", () => {
 
   it("disables the button when isLoading is true", () => {
     render(<Button isLoading>Loading...</Button>);
-    const button = screen.getByRole("button", { name: /loading.../i });
+    const button = screen.getByRole("button"); // no accessible name since children aren't rendered
     expect(button).toBeDisabled();
     expect(button).toHaveClass("opacity-50 cursor-not-allowed");
+    // Ensure the spinner is present
+    expect(button.querySelector("svg")).toBeInTheDocument();
   });
 
   it("renders with custom class names", () => {

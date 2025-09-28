@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Gallery from "@/components/Gallery";
 import VideoSection from "@/components/VideoSection";
 import Card from "@/components/Card"; // Assuming a Card component for consistency

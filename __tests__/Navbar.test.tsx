@@ -1,56 +1,72 @@
 import { render, screen, fireEvent } from "@testing-library/react";
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
 
-// Mock Next.js hooks
+// Mock next/navigation
 jest.mock("next/navigation", () => ({
-  useRouter: jest.fn(),
   usePathname: jest.fn(),
 }));
 
 describe("Navbar", () => {
-  const mockUseRouter = useRouter as jest.Mock;
   const mockUsePathname = usePathname as jest.Mock;
 
   beforeEach(() => {
-    mockUseRouter.mockReturnValue({
-      push: jest.fn(),
-    });
+    jest.clearAllMocks();
   });
 
-  it("renders the logo and navigation links", () => {
-    mockUsePathname.mockReturnValue("/"); // Mock current path
-    render(<Navbar />);
-
-    expect(screen.getByAltText("RG Events Logo")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /home/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /about/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /services/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /contact/i })).toBeInTheDocument();
-  });
-
-  it("highlights the current active link", () => {
-    mockUsePathname.mockReturnValue("/about");
-    render(<Navbar />);
-
-    const homeLink = screen.getByRole("link", { name: /home/i });
-    const aboutLink = screen.getByRole("link", { name: /about/i });
-
-    expect(homeLink).not.toHaveClass("text-primary");
-    expect(aboutLink).toHaveClass("text-primary");
-  });
-
-  it("toggles mobile menu on hamburger icon click", () => {
+  it("renders the logo and all navigation links", () => {
     mockUsePathname.mockReturnValue("/");
     render(<Navbar />);
 
-    // Mobile menu should be hidden by default on desktop view or not fully rendered
-    // We can simulate a smaller screen or just check for the button
-    const menuButton = screen.getByLabelText("Toggle navigation menu");
-    fireEvent.click(menuButton);
+    // Logo
+    expect(screen.getByAltText("RG Events Logo")).toBeInTheDocument();
+    expect(screen.getByLabelText("RG Events Homepage")).toBeInTheDocument();
 
-    // After click, the mobile menu links should appear (assuming it's a mobile view)
-    // For this test, we verify the button icon changes or state
-    expect(menuButton).toHaveAttribute("aria-expanded", "true"); // Simulate expanded state
+    // Nav links
+    expect(screen.getByRole("link", { name: /about/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /services/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /contact/i })).toBeInTheDocument();
+
+    // Home link → multiple (desktop + mobile), assert count >= 1
+    const homeLinks = screen.getAllByRole("link", { name: /home/i });
+    expect(homeLinks.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("highlights the active link", () => {
+    mockUsePathname.mockReturnValue("/about");
+    render(<Navbar />);
+
+    // About should be active
+    const aboutLink = screen.getByRole("link", { name: /about/i });
+    expect(aboutLink).toHaveClass("text-yellow-400");
+    expect(aboutLink).toHaveAttribute("aria-current", "page");
+
+    // One of the Home links should NOT be active
+    const homeLinks = screen.getAllByRole("link", { name: /home/i });
+    expect(
+      homeLinks.some((link) => !link.classList.contains("text-yellow-400"))
+    ).toBe(true);
+  });
+
+  it("toggles the mobile menu when hamburger button is clicked", () => {
+    mockUsePathname.mockReturnValue("/");
+    render(<Navbar />);
+
+    const menuButton = screen.getByLabelText("Toggle navigation menu");
+
+    // Initially closed
+    expect(menuButton).toHaveAttribute("aria-expanded", "false");
+
+    // Open menu
+    fireEvent.click(menuButton);
+    expect(menuButton).toHaveAttribute("aria-expanded", "true");
+
+    // Now we should see mobile Home link too
+    const homeLinks = screen.getAllByRole("link", { name: /home/i });
+    expect(homeLinks.length).toBeGreaterThan(1);
+
+    // Close menu
+    fireEvent.click(menuButton);
+    expect(menuButton).toHaveAttribute("aria-expanded", "false");
   });
 });
