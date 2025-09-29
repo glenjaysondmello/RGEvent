@@ -9,7 +9,6 @@ import Card from "@/components/Card"; // Assuming Card is in ui folder
 
 // Lazy load the VideoGallery for better performance
 const LazyVideoGallery = dynamic(() => import("@/components/VideoGallery"), {
-  suspense: true,
   loading: () => (
     <div className="container mx-auto py-10 text-center">
       <p className="text-lg text-neutral-500">Loading Videos...</p>
