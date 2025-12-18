@@ -1,6 +1,6 @@
 "use client";
 
-import Card from "./Card"; // Using your Card component
+import Card from "./Card";
 
 const videoUrls = [
   "https://www.youtube.com/embed/WOZSI2_m-3o",
@@ -29,7 +29,7 @@ const VideoGallery = () => {
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
-              loading="lazy" // Optimized loading
+              loading="lazy"
             />
           </Card>
         ))}

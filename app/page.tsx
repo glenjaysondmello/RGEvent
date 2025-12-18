@@ -3,11 +3,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import dynamic from "next/dynamic";
 import { FaTools, FaShieldAlt, FaRocket, FaUsers } from "react-icons/fa";
-import Button from "@/components/Button"; // Assuming Button is in ui folder
-import Card from "@/components/Card"; // Assuming Card is in ui folder
-// import CircularGallery from "@/components/ui/CircularGallery/CircularGallery";
-
-// Lazy load the VideoGallery for better performance
+import Button from "@/components/Button";
+import Card from "@/components/Card";
+import CircularGallery from "@/ui/CircularGallery";
 const LazyVideoGallery = dynamic(() => import("@/components/VideoGallery"), {
   loading: () => (
     <div className="container mx-auto py-10 text-center">
@@ -61,7 +59,6 @@ const services = [
   },
 ];
 
-// Data for the testimonials section
 const testimonials = [
   {
     quote:
@@ -120,12 +117,8 @@ const HomePage = () => {
       </section>
 
       {/* Circular Gallery Section */}
-      <section className="relative flex h-[600px] items-center justify-center bg-neutral-900 py-12">
-        {/* <CircularGallery bend={3} textColor="#ffffff" borderRadius={0.05} /> */}
-        <div className="text-center text-white">
-          <h2 className="text-2xl font-bold">Circular Gallery Placeholder</h2>
-          <p>This component will be rendered here.</p>
-        </div>
+      <section className="relative flex h-[600px] items-center justify-center">
+        <CircularGallery bend={3} textColor="#ffffff" borderRadius={0.05} />
       </section>
 
       {/* Features Grid Section */}

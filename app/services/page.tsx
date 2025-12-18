@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     url: "https://www.rgevents.com/services",
     images: [
       {
-        url: "https://www.rgevents.com/og-image.jpg", // Replace with an actual OG image
+        url: "https://www.rgevents.com/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "RG Events Services",
@@ -49,7 +49,7 @@ const services = [
       "Our dedicated team is ready to assist you anytime, providing continuous support and guidance.",
   },
   {
-    icon: FaTools, // Using a duplicate icon for illustration; replace with unique if available
+    icon: FaTools,
     title: "Expert Consultation",
     description:
       "Receive professional advice and strategic insights to optimize your event planning and execution.",
@@ -67,7 +67,7 @@ const services = [
       "Leveraging the latest technological advancements to create immersive and engaging experiences.",
   },
   {
-    icon: FaUsers, // Using a duplicate icon for illustration; replace with unique if available
+    icon: FaUsers,
     title: "Client Partnership",
     description:
       "We work collaboratively with our clients, fostering strong relationships built on trust and mutual success.",

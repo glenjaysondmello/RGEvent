@@ -8,9 +8,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import clsx from "clsx";
 
-/* -------------------------
-  Icons
-------------------------- */
 const HamburgerIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -47,9 +44,6 @@ const CloseIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-/* -------------------------
-  Navbar Component
-------------------------- */
 const navigation = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
@@ -81,8 +75,8 @@ const Navbar: React.FC = () => {
             <Image
               src="/logo.png"
               alt="RG Events Logo"
-              width={50} // original width
-              height={50} // original height
+              width={50}
+              height={50}
               className="object-contain"
             />
             <div className="h-2 w-2 animate-pulse rounded-full bg-yellow-400" />

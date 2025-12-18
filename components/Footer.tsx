@@ -6,7 +6,6 @@ const Footer = () => {
   return (
     <footer className="bg-neutral-900 px-6 md:px-20 py-12 text-neutral-500">
       <div className="container mx-auto flex flex-col md:flex-row justify-between flex-wrap">
-        {/* Left Section: Logo and Description */}
         <div className="max-w-xs mb-10 md:mb-0 md:pr-8">
           <Link
             href="/"

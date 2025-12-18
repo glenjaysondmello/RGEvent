@@ -1,6 +1,6 @@
 "use client";
 
-import Card from "./Card"; // Using the new Card component
+import Card from "./Card";
 
 const VideoSection = () => {
   return (

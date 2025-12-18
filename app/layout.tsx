@@ -12,7 +12,7 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.rgevents.com"), // Replace with your domain
+  metadataBase: new URL("https://www.rgevents.com"),
   title: {
     default: "RG Events - High Performance UI/UX",
     template: "%s | RG Events",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: "RG Events",
     images: [
       {
-        url: "https://www.rgevents.com/og-image.jpg", // Replace with an actual OG image
+        url: "https://www.rgevents.com/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "RG Events Homepage",
@@ -41,15 +41,15 @@ export const metadata: Metadata = {
     title: "RG Events - High Performance UI/UX",
     description:
       "RG Events delivers high performance, beautiful UI, and a smooth experience for your events. Explore our services, gallery, and contact us.",
-    creator: "@rgevents", // Replace with your Twitter handle
-    images: ["https://www.rgevents.com/twitter-image.jpg"], // Replace with an actual Twitter image
+    creator: "@rgevents",
+    images: ["https://www.rgevents.com/twitter-image.jpg"],
   },
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png", // If you have one
+    apple: "/apple-touch-icon.png",
   },
-  manifest: "/site.webmanifest", // If you have one
+  manifest: "/site.webmanifest",
 };
 
 export default function RootLayout({

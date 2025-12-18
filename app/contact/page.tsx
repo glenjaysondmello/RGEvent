@@ -15,7 +15,7 @@ import {
 import Input from "@/components/Input";
 import Textarea from "@/components/Textarea";
 import Button from "@/components/Button";
-import { cn } from "@/lib/utils"; // utility for merging tailwind classes
+import { cn } from "@/lib/utils";
 
 const schema = z.object({
   firstName: z.string().min(1, "First name is required"),
@@ -27,7 +27,6 @@ const schema = z.object({
 
 type ContactFormInputs = z.infer<typeof schema>;
 
-// Simple toast for feedback, could be replaced with a more robust library
 const showToast = (message: string, type: "success" | "error") => {
   const toastContainer = document.getElementById("toast-container");
   if (!toastContainer) return;
@@ -45,7 +44,7 @@ const showToast = (message: string, type: "success" | "error") => {
   setTimeout(() => {
     toast.classList.add("animate-slide-down"); // Animate out
     toast.addEventListener("animationend", () => toast.remove());
-  }, 4000); // Duration
+  }, 4000);
 };
 
 const ContactPage = () => {

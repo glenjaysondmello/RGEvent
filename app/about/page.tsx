@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Gallery from "@/components/Gallery";
 import VideoSection from "@/components/VideoSection";
-import Card from "@/components/Card"; // Assuming a Card component for consistency
+import Card from "@/components/Card";
 
 export const metadata: Metadata = {
   title: "About Us - RG Events",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     url: "https://www.rgevents.com/about",
     images: [
       {
-        url: "https://www.rgevents.com/og-image.jpg", // Replace with an actual OG image
+        url: "https://www.rgevents.com/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "RG Events About Us",
